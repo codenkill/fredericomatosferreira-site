@@ -73,7 +73,7 @@ There's no build step, no framework and no dependencies. Opening `index.html` in
 ## 3. Behaviour (already implemented in `index.html`; keep exactly)
 
 **Hero tile**
-- Every 4.5 s the tile turns over in 3D (`rotateY`, 1.3 s, always the same direction) with a slight lift (`scale(1.06)`) at the midpoint. It runs as two halves (ease-in, then ease-out) so the caption swap is tied to the moment the tile is edge-on. It rests while the tile is off-screen or under the mouse.
+- Every 2 s the tile turns over in 3D (`rotateY`, 1.3 s, always the same direction) with a slight lift (`scale(1.06)`) at the midpoint. It runs as two halves (ease-in, then ease-out) so the caption swap is tied to the moment the tile is edge-on. It rests while the tile is off-screen or under the mouse.
 - The old caption fades out as the tile turns away; the new one fades in as the other face settles.
 - Front: pastel de nata + "Originally from **Portugal**". Back: stroopwafel + "Currently living in **the Netherlands**".
 - The caption is **outside** the animated element on purpose. Text inside a continuously animated element goes blurry.

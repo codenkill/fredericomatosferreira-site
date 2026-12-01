@@ -15,6 +15,8 @@ assets/
   stroop_tile.webp               hero tile, back (stroopwafel), 1100×1100, 319 KB
   og.png                         1200×630 link preview (LinkedIn, WhatsApp, Slack)
   favicon.svg                    browser tab icon (one of the azulejo motifs)
+  azulejo-border.svg             the four border motifs; repeats across the top and bottom strips at any width
+  hobby-tile.svg                 tile frame behind each "Off the clock" icon
   fonts/                         self-hosted fonts, no Google Fonts dependency
     instrument-serif-latin-400-normal.woff2
     instrument-serif-latin-400-italic.woff2
@@ -66,7 +68,8 @@ There's no build step, no framework and no dependencies. Opening `index.html` in
 ## 3. Behaviour (already implemented in `index.html`; keep exactly)
 
 **Hero tile**
-- Every 3 s the tile squeezes horizontally to a sliver (`scaleX(0)`, 280 ms, ease-in-out), swaps pastry **and** caption at that moment, then opens again.
+- Every 4.5 s the tile turns over in 3D (`rotateY`, 1.3 s, always the same direction) with a slight lift (`scale(1.06)`) at the midpoint. It runs as two halves (ease-in, then ease-out) so the caption swap is tied to the moment the tile is edge-on.
+- The old caption fades out as the tile turns away; the new one fades in as the other face settles.
 - Front: pastel de nata + "Originally from **Portugal**". Back: stroopwafel + "Currently living in **the Netherlands**".
 - The caption is **outside** the animated element on purpose. Text inside a continuously animated element goes blurry.
 - With `prefers-reduced-motion: reduce`, it doesn't flip and stays on the nata.
@@ -77,6 +80,10 @@ There's no build step, no framework and no dependencies. Opening `index.html` in
 - The ↻ badge fades out while a tile is turned over.
 - Porto, FEUP and the Netherlands have short, centred backs. Nonius, Jumia and AG5 have case studies with three numbers.
 - Links under FEUP, Nonius, Jumia and AG5 open the company site in a new tab.
+
+**Off the clock** hobbies are small azulejo tiles; on devices with a mouse they lift slightly on hover.
+
+**Top and bottom strips** are one repeating background (`assets/azulejo-border.svg`), so they fill any screen width.
 
 **Everything else** is static. Every external link opens in a new tab with `rel="noopener"`.
 
@@ -89,7 +96,7 @@ There's no build step, no framework and no dependencies. Opening `index.html` in
 | > 1024 px | The design, exactly |
 | ≤ 1024 px | Side padding 32 px; hero tile 260 px; headline 64 px |
 | ≤ 860 px | Career tiles in 2 columns |
-| ≤ 680 px | Single column everywhere; hero tile below the text (max 280 px, centred); headline 46 px; hobbies in 2 columns with "Agriculture" spanning the full row; closing section stacked |
+| ≤ 680 px | Single column everywhere; hero tile below the text (max 280 px, centred); headline 46 px; hobby tiles 3 per row, last two centred; closing section stacked |
 
 Tested at 1440, 1024, 768, 390 and 360 px: no sideways scrolling, and no text overflows on any tile back.
 

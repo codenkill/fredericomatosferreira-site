@@ -13,10 +13,15 @@ index.html                       the whole site: markup, styles and script in on
 assets/
   nata_tile.webp                 hero tile, front (pastel de nata), 1100×1100, 264 KB
   stroop_tile.webp               hero tile, back (stroopwafel), 1100×1100, 319 KB
+  nata_tile-640.webp, stroop_tile-640.webp   640×640 versions; browsers pick them via srcset on phones and desktops (3x phones still get 1100)
   og.png                         1200×630 link preview (LinkedIn, WhatsApp, Slack)
-  favicon.svg                    browser tab icon (one of the azulejo motifs)
+  favicon.svg                    browser tab icon: an azulejo tile with an F
+  apple-touch-icon.png           180×180 PNG of the same icon, for iPhone home screens
   azulejo-border.svg             the four border motifs; repeats across the top and bottom strips at any width
   hobby-tile.svg                 tile frame behind each "Off the clock" icon
+404.html                         "This tile fell off the wall" page, served by Vercel for unknown URLs
+robots.txt, sitemap.xml          for search engines
+vercel.json                      cache headers only (fonts 1 year, other assets 1 day); no build settings
   fonts/                         self-hosted fonts, no Google Fonts dependency
     instrument-serif-latin-400-normal.woff2
     instrument-serif-latin-400-italic.woff2
@@ -68,7 +73,7 @@ There's no build step, no framework and no dependencies. Opening `index.html` in
 ## 3. Behaviour (already implemented in `index.html`; keep exactly)
 
 **Hero tile**
-- Every 4.5 s the tile turns over in 3D (`rotateY`, 1.3 s, always the same direction) with a slight lift (`scale(1.06)`) at the midpoint. It runs as two halves (ease-in, then ease-out) so the caption swap is tied to the moment the tile is edge-on.
+- Every 4.5 s the tile turns over in 3D (`rotateY`, 1.3 s, always the same direction) with a slight lift (`scale(1.06)`) at the midpoint. It runs as two halves (ease-in, then ease-out) so the caption swap is tied to the moment the tile is edge-on. It rests while the tile is off-screen or under the mouse.
 - The old caption fades out as the tile turns away; the new one fades in as the other face settles.
 - Front: pastel de nata + "Originally from **Portugal**". Back: stroopwafel + "Currently living in **the Netherlands**".
 - The caption is **outside** the animated element on purpose. Text inside a continuously animated element goes blurry.
@@ -78,6 +83,8 @@ There's no build step, no framework and no dependencies. Opening `index.html` in
 - Click, Enter or Space turns a tile over (3D `rotateY(180deg)`, 0.8 s) and back again.
 - State lives in `aria-pressed` on each `<button class="tile">`. CSS does the rest.
 - The ↻ badge fades out while a tile is turned over.
+- The "Tap a tile to turn it over" pill pulses four times, and stops for good once any tile is turned.
+- Case-study backs (Nonius, Jumia, AG5) keep their text and figures together, centred like the short backs.
 - Porto, FEUP and the Netherlands have short, centred backs. Nonius, Jumia and AG5 have case studies with three numbers.
 - Links under FEUP, Nonius, Jumia and AG5 open the company site in a new tab.
 
@@ -98,7 +105,9 @@ There's no build step, no framework and no dependencies. Opening `index.html` in
 | ≤ 860 px | Career tiles in 2 columns |
 | ≤ 680 px | Single column everywhere; hero tile below the text (max 280 px, centred); headline 46 px; hobby tiles 3 per row, last two centred; closing section stacked |
 
-Tested at 1440, 1024, 768, 390 and 360 px: no sideways scrolling, and no text overflows on any tile back.
+Tested at 1440, 1024, 900, 768, 390, 375, 360 and 320 px: no sideways scrolling, and no text overflows on any tile back. At ≤ 380 px the side-project cards tighten their padding and figures so nothing runs past the screen.
+
+The page also carries `Person` structured data (JSON-LD in the `<head>`) linking LinkedIn and Substack.
 
 ---
 

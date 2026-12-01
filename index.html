@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/nata_tile.webp" imagesrcset="assets/nata_tile-640.webp 640w, assets/nata_tile.webp 1100w" imagesizes="(max-width: 680px) 280px, (max-width: 1024px) 260px, 320px">
+<link rel="preload" as="image" href="assets/nata_tile.webp" imagesrcset="assets/nata_tile-640.webp 640w, assets/nata_tile.webp 1100w" imagesizes="(max-width: 680px) 280px, (max-width: 1024px) 260px, 400px">
 <style>
 
 @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
@@ -121,7 +121,7 @@ a.serif[target="_blank"]::after{content:"";position:absolute;left:-6px;right:-6p
   <main style="flex: 1 0 auto">
   <header class="mono wrap" style="max-width: 1240px; margin: 0 auto; padding: 22px 48px; display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 2px; color: #6B6F78"><span>FREDERICO FERREIRA</span><span>PRODUCT MANAGER</span></header>
 
-  <section class="hero wrap" style="max-width: 1240px; margin: 0 auto; padding: 50px 48px 90px; display: grid; grid-template-columns: 1fr 320px; gap: 96px; align-items: start">
+  <section class="hero wrap" style="max-width: 1240px; margin: 0 auto; padding: 50px 48px 90px; display: grid; grid-template-columns: 1fr calc((100% - 56px) / 3); gap: 96px; align-items: start">
     <div>
       <h1 class="serif hero-title" style="margin: 0; font-size: 84px; line-height: 0.98; letter-spacing: -2px; text-wrap: balance">I turn complex systems into simple products.</h1>
       <p style="margin: 26px 0 0; max-width: 520px; font-size: 18px; line-height: 1.65; color: #44474F">I'm Fred. 6+ years in product across hotel tech, e-commerce and manufacturing software, bridging tech, business and customers.</p>
@@ -130,8 +130,8 @@ a.serif[target="_blank"]::after{content:"";position:absolute;left:-6px;right:-6p
     <div>
       <div class="hero-stage" role="img" aria-label="A pastel de nata, originally from Portugal, flipping to a stroopwafel, currently living in the Netherlands.">
         <div class="hero-flip">
-          <div class="hero-face is-on" data-face="0"><img src="assets/nata_tile.webp" srcset="assets/nata_tile-640.webp 640w, assets/nata_tile.webp 1100w" sizes="(max-width: 680px) 280px, (max-width: 1024px) 260px, 320px" width="1100" height="1100" fetchpriority="high" alt="A hand-painted azulejo tile of a pastel de nata" style="width: 100%; height: auto; aspect-ratio: 1; display: block; filter: drop-shadow(0 22px 26px rgba(22,24,29,0.22))"></div>
-          <div class="hero-face" data-face="1"><img src="assets/stroop_tile.webp" srcset="assets/stroop_tile-640.webp 640w, assets/stroop_tile.webp 1100w" sizes="(max-width: 680px) 280px, (max-width: 1024px) 260px, 320px" width="1100" height="1100" alt="A hand-painted Delft tile of a stack of stroopwafels" style="width: 100%; height: auto; aspect-ratio: 1; display: block; filter: drop-shadow(0 22px 26px rgba(22,24,29,0.22))"></div>
+          <div class="hero-face is-on" data-face="0"><img src="assets/nata_tile.webp" srcset="assets/nata_tile-640.webp 640w, assets/nata_tile.webp 1100w" sizes="(max-width: 680px) 280px, (max-width: 1024px) 260px, 400px" width="1100" height="1100" fetchpriority="high" alt="A hand-painted azulejo tile of a pastel de nata" style="width: 100%; height: auto; aspect-ratio: 1; display: block; filter: drop-shadow(0 22px 26px rgba(22,24,29,0.22))"></div>
+          <div class="hero-face" data-face="1"><img src="assets/stroop_tile.webp" srcset="assets/stroop_tile-640.webp 640w, assets/stroop_tile.webp 1100w" sizes="(max-width: 680px) 280px, (max-width: 1024px) 260px, 400px" width="1100" height="1100" alt="A hand-painted Delft tile of a stack of stroopwafels" style="width: 100%; height: auto; aspect-ratio: 1; display: block; filter: drop-shadow(0 22px 26px rgba(22,24,29,0.22))"></div>
         </div>
         <div style="position: relative; margin-top: 18px; height: 22px; font-size: 14px; color: #44474F; white-space: nowrap; text-align: center"><span class="hero-cap is-on" data-face="0">Originally from <strong style="font-weight: 600; color: #16181D">Portugal</strong></span><span class="hero-cap" data-face="1">Currently living in <strong style="font-weight: 600; color: #16181D">the Netherlands</strong></span></div>
       </div>

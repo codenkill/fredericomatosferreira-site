@@ -66,7 +66,7 @@ There's no build step, no framework and no dependencies. Opening `index.html` in
 | Body | Inter 400 | 15–18 px |
 | Labels / kickers | IBM Plex Mono 400 | 10–12 px, letter-spacing 2 px, uppercase |
 
-**Layout:** content width 1240 px, side padding 48 px, centred. Hero grid is `1fr 320px` with a 96 px gap, and the top of the tile lines up with the top of the headline.
+**Layout:** content width 1240 px, side padding 48 px, centred. Hero grid is `1fr calc((100% - 56px) / 3)` with a 96 px gap (above 1024 px the hero tile is exactly one career-tile column wide, so its edges line up with the third career tile), and the top of the tile lines up with the top of the headline.
 
 ---
 
